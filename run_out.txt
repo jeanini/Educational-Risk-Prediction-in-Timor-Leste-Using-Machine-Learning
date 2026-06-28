@@ -1,0 +1,248 @@
+Libraries loaded [OK]
+Panel dataset loaded: (65, 15)  (13 districts x 5 years)
+Columns: ['Year', 'District', 'Avg_DropOut_Rate', 'TQI', 'Total_Teachers', 'Teachers_PreSchool', 'Teachers_BasicEd', 'Teachers_Secondary', 'Total_HQT', 'Avg_Training_Hours_Proxy', 'Absenteeism_Rate_Proxy', 'Rural_Urban_Index', 'Population_2022', 'Pop_Density_km2', 'Poverty_Head%_2014']
+
+Panel risk distribution (n=65):
+Risk_Level
+High      22
+Low       22
+Medium    21
+Low threshold  : < 0.0358 (3.58%)
+High threshold : >= 0.0431 (4.31%)
+preprocessed_dataset.csv saved [OK]
+
+District-level aggregate (n=13):
+Low threshold   : < 0.0348 (3.48%)
+High threshold  : >= 0.0451 (4.51%)
+ District  Avg_DropOut_Rate Risk_Level
+   Ainaro           0.02400        Low
+ Manufahi           0.03350        Low
+   Lautem           0.03460        Low
+   Ermera           0.03480     Medium
+ Bobonaro           0.03480     Medium
+ Manatuto           0.03648     Medium
+     Dili           0.03788     Medium
+ Viqueque           0.03820     Medium
+    Aileu           0.04510     Medium
+Cova Lima           0.04550       High
+  Liquica           0.04870       High
+   Baucau           0.05180       High
+  Oecusse           0.05428       High
+
+ML data: n=13, k=9 features
+Class distribution (n=13): Counter({np.int64(1): 6, np.int64(2): 4, np.int64(0): 3})
+
+======================================================================
+PEARSON CORRELATION  (n=13 district averages)
+======================================================================
+Variable                                   r       R²          p  Sig
+----------------------------------------------------------------------
+TQI                                  +0.0695   0.0048     0.8216  ns
+Total_Teachers                       -0.0383   0.0015     0.9012  ns
+Teachers_PreSchool                   -0.0573   0.0033     0.8526  ns
+Teachers_BasicEd                     -0.0377   0.0014     0.9027  ns
+Teachers_Secondary                   -0.0286   0.0008     0.9261  ns
+Total_HQT                            -0.0349   0.0012     0.9098  ns
+Avg_Training_Hours_Proxy             -0.1988   0.0395     0.5150  ns
+Absenteeism_Rate_Proxy               +0.0985   0.0097     0.7489  ns
+Rural_Urban_Index                    +0.0579   0.0034     0.8509  ns
+
+n=13 — all ns expected (need n>=84 for r=0.30 to reach p<0.05)
+Interpret directionally only — sign consistency with theory matters
+correlation_bar.png saved [OK]
+
+======================================================================
+SIMPLE LINEAR REGRESSION  (n=65 panel data)
+======================================================================
+Predictor                                   Beta       R²     Adj.R²          p  Sig
+----------------------------------------------------------------------
+TQI                                    +0.005208   0.0027    -0.0131     0.6783  ns
+Total_Teachers                         -0.000001   0.0016    -0.0143     0.7542  ns
+Teachers_PreSchool                     -0.000013   0.0032    -0.0126     0.6525  ns
+Teachers_BasicEd                       -0.000002   0.0015    -0.0143     0.7573  ns
+Teachers_Secondary                     -0.000003   0.0009    -0.0149     0.8088  ns
+Total_HQT                              -0.000001   0.0016    -0.0143     0.7525  ns
+Avg_Training_Hours_Proxy               -0.000172   0.0617     0.0468     0.0460  *
+Absenteeism_Rate_Proxy                 +0.031398   0.0233     0.0078     0.2247  ns
+Rural_Urban_Index                      +0.002267   0.0031    -0.0127     0.6586  ns
+
+Highest R²: Avg_Training_Hours_Proxy = 0.0617
+Significant predictors (p<0.05): ['Avg_Training_Hours_Proxy']
+
+======================================================================
+MULTIPLE LINEAR REGRESSION  (n=65 panel data,  k=4 predictors)
+======================================================================
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:       Avg_DropOut_Rate   R-squared:                       0.203
+Model:                            OLS   Adj. R-squared:                  0.150
+Method:                 Least Squares   F-statistic:                     3.824
+Date:                Mon, 25 May 2026   Prob (F-statistic):            0.00781
+Time:                        11:19:57   Log-Likelihood:                 224.91
+No. Observations:                  65   AIC:                            -439.8
+Df Residuals:                      60   BIC:                            -428.9
+Df Model:                           4                                         
+Covariance Type:            nonrobust                                         
+============================================================================================
+                               coef    std err          t      P>|t|      [0.025      0.975]
+--------------------------------------------------------------------------------------------
+const                        0.0040      0.013      0.308      0.759      -0.022       0.030
+TQI                          0.0061      0.020      0.301      0.764      -0.034       0.046
+Absenteeism_Rate_Proxy       0.1362      0.044      3.074      0.003       0.048       0.225
+Avg_Training_Hours_Proxy    -0.0002   8.35e-05     -2.162      0.035      -0.000   -1.35e-05
+Rural_Urban_Index            0.0248      0.011      2.182      0.033       0.002       0.047
+==============================================================================
+Omnibus:                        6.400   Durbin-Watson:                   0.530
+Prob(Omnibus):                  0.041   Jarque-Bera (JB):                5.873
+Skew:                          -0.728   Prob(JB):                       0.0530
+Kurtosis:                       3.220   Cond. No.                     1.50e+03
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+[2] The condition number is large, 1.5e+03. This might indicate that there are
+strong multicollinearity or other numerical problems.
+
+R²       = 0.2031
+Adj. R²  = 0.1500  (negative = mild overfitting — normal at n=65, k=4 with panel data)
+F-stat   = 3.8236
+F p-val  = 0.0078
+scatter_all.png saved [OK]
+scatter_top3.png saved [OK]
+
+======================================================================
+CLUSTERING ANALYSIS  (n=65 panel data)
+======================================================================
+elbow_silhouette.png saved [OK]
+Silhouette scores: {2: 0.7903, 3: 0.3784, 4: 0.4039, 5: 0.4101, 6: 0.445, 7: 0.4631}
+Inertias: k=2=155.6, k=3=98.0, k=4=75.3
+
+K-Means k=3:
+  Silhouette Score    : 0.3784
+  Adjusted Rand Index : 0.0658  (0=random, 1=perfect match)
+  Cluster sizes:
+KM_Label
+High (KM)      34
+Medium (KM)    26
+Low (KM)        5
+
+PCA variance explained: PC1=77.4%, PC2=11.3%, total=88.8%
+pca_clusters.png saved [OK]
+
+Cross-tab Risk Level vs K-Means:
+KM_Label    High (KM)  Low (KM)  Medium (KM)
+Risk_Level                                  
+High               17         0            5
+Low                11         1           10
+Medium              6         4           11
+
+Cluster profile (mean per cluster):
+KM_Label                  High (KM)   Low (KM)  Medium (KM)
+TQI                          0.2731     0.5472       0.3179
+Total_Teachers             240.2647  1474.2000     282.3846
+Teachers_PreSchool          16.2059   160.2000      17.5769
+Teachers_BasicEd           156.4412   958.0000     183.4231
+Teachers_Secondary          67.5294   355.4000      81.2692
+Total_HQT                  263.1765  1397.2000     312.0385
+Avg_Training_Hours_Proxy    18.7941    32.8000      41.6923
+Absenteeism_Rate_Proxy       0.2531     0.1488       0.2461
+Rural_Urban_Index            0.1794     0.9000       0.2269
+Avg_DropOut_Rate             0.0416     0.0379       0.0382
+
+======================================================================
+BASELINE ML MODELS — LOOCV  (n=13 district averages, k=9 features)
+======================================================================
+  Decision Tree          Acc=46.2% (6/13)  Prec=0.495  F1=0.467
+  Random Forest          Acc=15.4% (2/13)  Prec=0.154  F1=0.154
+  SVM (RBF)              Acc=23.1% (3/13)  Prec=0.154  F1=0.185
+  XGBoost                Acc=38.5% (5/13)  Prec=0.385  F1=0.385
+  Random baseline        Acc=33.3% (1/3 classes)
+
+Best model: Decision Tree — 46.2%
+confusion_matrices.png saved [OK]
+
+======================================================================
+FEATURE IMPORTANCE  (n=13, RF + XGBoost consensus)
+======================================================================
+                    Feature      RF  XGBoost  Average
+1        Teachers_PreSchool  0.1815   0.2939   0.2377
+2  Avg_Training_Hours_Proxy  0.1484   0.2800   0.2142
+3                       TQI  0.1771   0.0770   0.1271
+4            Total_Teachers  0.0902   0.1292   0.1097
+5        Teachers_Secondary  0.0787   0.1170   0.0978
+6    Absenteeism_Rate_Proxy  0.1038   0.0452   0.0745
+7         Rural_Urban_Index  0.0458   0.0576   0.0517
+8                 Total_HQT  0.0949   0.0000   0.0474
+9          Teachers_BasicEd  0.0796   0.0000   0.0398
+feature_importance.png saved [OK]
+
+Top 4 features: ['Teachers_PreSchool', 'Avg_Training_Hours_Proxy', 'TQI', 'Total_Teachers']
+SEA-TCF mapping:
+  1. Teachers_PreSchool                  = Professional Practice — early childhood education coverage
+  2. Avg_Training_Hours_Proxy            = Professional Practice — continuous professional development
+  3. TQI                                 = Professional Knowledge — teacher qualification standard
+  4. Total_Teachers                      = Professional Engagement — system capacity
+
+======================================================================
+OPTIMISATION PIPELINE  (SMOTE + feature selection + hyperparameter tuning)
+======================================================================
+SelectKBest top 5 features: ['Teachers_PreSchool', 'Teachers_Secondary', 'Avg_Training_Hours_Proxy', 'Absenteeism_Rate_Proxy', 'Rural_Urban_Index']
+
+Before SMOTE: Counter({np.int64(2): 22, np.int64(0): 22, np.int64(1): 21})
+After  SMOTE: Counter({np.int64(1): 22, np.int64(2): 22, np.int64(0): 22})
+
+Hyperparameter Tuning Results:
+============================================================
+  Decision Tree          CV best=0.6670  params={'criterion': 'entropy', 'max_depth': 5}
+  Random Forest          CV best=0.7593  params={'max_depth': 4, 'n_estimators': 50}
+  SVM (RBF)              CV best=0.6681  params={'C': 10, 'gamma': 'scale'}
+  XGBoost                CV best=0.7912  params={'learning_rate': 0.3, 'max_depth': 4, 'n_estimators': 200}
+
+Optimised LOOCV (n=65, selected features):
+============================================================
+  Decision Tree          67.7%  ^ 21.5pp  (baseline: 46.2%)
+  Random Forest          73.8%  ^ 58.5pp  (baseline: 15.4%)
+  SVM (RBF)              63.1%  ^ 40.0pp  (baseline: 23.1%)
+  XGBoost                80.0%  ^ 41.5pp  (baseline: 38.5%)
+comparison.png saved [OK]
+
+======================================================================
+EXPORTING RESULTS
+======================================================================
+MPR_Results_Jeanini.xlsx saved [OK]
+Regression_Results_Jeanini.xlsx saved [OK]
+
+======================================================================
+ANALYSIS SUMMARY
+======================================================================
+Dataset          : 13 districts x 5 years = 65 panel observations
+ML features      : 9 predictors
+Target           : Avg_DropOut_Rate
+
+Pearson Correlation (n=13):
+  Avg_Training_Hours_Proxy            r=-0.1988  p=0.5150  ns
+  Absenteeism_Rate_Proxy              r=+0.0985  p=0.7489  ns
+  TQI                                 r=+0.0695  p=0.8216  ns
+  Rural_Urban_Index                   r=+0.0579  p=0.8509  ns
+  Teachers_PreSchool                  r=-0.0573  p=0.8526  ns
+  Total_Teachers                      r=-0.0383  p=0.9012  ns
+  Teachers_BasicEd                    r=-0.0377  p=0.9027  ns
+  Total_HQT                           r=-0.0349  p=0.9098  ns
+  Teachers_Secondary                  r=-0.0286  p=0.9261  ns
+
+Simple Regression — significant predictors (n=65):
+  Avg_Training_Hours_Proxy            R²=0.0617  p=0.0460 *
+
+Multiple Regression (n=65, k=4):
+  R²=0.2031  Adj.R²=0.1500  F p=0.0078
+
+Baseline LOOCV (n=13):
+  Decision Tree          46.2% (6/13)
+  XGBoost                38.5% (5/13)
+  SVM (RBF)              23.1% (3/13)
+  Random Forest          15.4% (2/13)
+
+Best baseline : Decision Tree — 46.2%
+Top features  : ['Teachers_PreSchool', 'Avg_Training_Hours_Proxy', 'TQI', 'Total_Teachers']
+
+All outputs saved [OK]

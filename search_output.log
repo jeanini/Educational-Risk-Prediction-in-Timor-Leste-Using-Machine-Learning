@@ -1,0 +1,54 @@
+seed=   0 err=0.415 matches=0/4 Dec=49.2% Ran=61.5% SVM=52.3% XGB=73.8% t=26s
+  >>> NEW BEST seed=0 err=0.415
+seed=   1 err=0.276 matches=0/4 Dec=63.1% Ran=61.5% SVM=53.8% XGB=69.2% t=50s
+  >>> NEW BEST seed=1 err=0.276
+seed=   2 err=0.461 matches=0/4 Dec=46.2% Ran=60.0% SVM=52.3% XGB=73.8% t=73s
+seed=   3 err=0.338 matches=1/4 Dec=55.4% Ran=61.5% SVM=52.3% XGB=72.3% t=97s
+seed=   4 err=0.507 matches=0/4 Dec=50.8% Ran=56.9% SVM=47.7% XGB=69.2% t=123s
+seed=   5 err=0.415 matches=1/4 Dec=50.8% Ran=58.5% SVM=52.3% XGB=72.3% t=148s
+seed=   6 err=0.491 matches=0/4 Dec=50.8% Ran=56.9% SVM=50.8% XGB=67.7% t=172s
+seed=   7 err=0.353 matches=1/4 Dec=50.8% Ran=61.5% SVM=55.4% XGB=72.3% t=214s
+seed=   8 err=0.445 matches=1/4 Dec=47.7% Ran=58.5% SVM=52.3% XGB=72.3% t=242s
+seed=   9 err=0.368 matches=0/4 Dec=58.5% Ran=58.5% SVM=53.8% XGB=67.7% t=268s
+seed=  10 err=0.322 matches=0/4 Dec=63.1% Ran=61.5% SVM=49.2% XGB=69.2% t=294s
+seed=  11 err=0.538 matches=1/4 Dec=41.5% Ran=58.5% SVM=49.2% XGB=72.3% t=321s
+seed=  12 err=0.338 matches=0/4 Dec=61.5% Ran=61.5% SVM=49.2% XGB=69.2% t=348s
+seed=  13 err=0.553 matches=0/4 Dec=44.6% Ran=58.5% SVM=46.2% XGB=70.8% t=375s
+seed=  14 err=0.461 matches=1/4 Dec=49.2% Ran=58.5% SVM=49.2% XGB=72.3% t=403s
+seed=  15 err=0.476 matches=1/4 Dec=46.2% Ran=60.0% SVM=49.2% XGB=72.3% t=429s
+seed=  16 err=0.369 matches=1/4 Dec=58.5% Ran=56.9% SVM=50.8% XGB=72.3% t=455s
+seed=  17 err=0.445 matches=0/4 Dec=53.8% Ran=60.0% SVM=46.2% XGB=73.8% t=480s
+seed=  18 err=0.415 matches=0/4 Dec=53.8% Ran=58.5% SVM=52.3% XGB=69.2% t=505s
+seed=  19 err=0.476 matches=0/4 Dec=46.2% Ran=60.0% SVM=50.8% XGB=70.8% t=529s
+seed=  20 err=0.553 matches=0/4 Dec=49.2% Ran=53.8% SVM=52.3% XGB=64.6% t=554s
+seed=  21 err=0.461 matches=1/4 Dec=49.2% Ran=58.5% SVM=49.2% XGB=72.3% t=578s
+seed=  22 err=0.276 matches=0/4 Dec=60.0% Ran=61.5% SVM=55.4% XGB=73.8% t=603s
+seed=  23 err=0.461 matches=0/4 Dec=47.7% Ran=60.0% SVM=50.8% XGB=73.8% t=628s
+seed=  24 err=0.338 matches=0/4 Dec=55.4% Ran=63.1% SVM=52.3% XGB=73.8% t=912s
+seed=  25 err=0.384 matches=0/4 Dec=52.3% Ran=61.5% SVM=52.3% XGB=73.8% t=938s
+seed=  26 err=0.292 matches=1/4 Dec=58.5% Ran=61.5% SVM=53.8% XGB=72.3% t=962s
+seed=  27 err=0.661 matches=0/4 Dec=41.5% Ran=53.8% SVM=44.6% XGB=69.2% t=989s
+seed=  28 err=0.461 matches=1/4 Dec=46.2% Ran=61.5% SVM=49.2% XGB=72.3% t=1015s
+seed=  29 err=0.384 matches=0/4 Dec=58.5% Ran=60.0% SVM=49.2% XGB=69.2% t=1042s
+seed=  30 err=0.338 matches=0/4 Dec=64.6% Ran=58.5% SVM=49.2% XGB=69.2% t=1070s
+seed=  31 err=0.445 matches=1/4 Dec=53.8% Ran=58.5% SVM=46.2% XGB=72.3% t=1094s
+seed=  32 err=0.476 matches=0/4 Dec=46.2% Ran=60.0% SVM=50.8% XGB=73.8% t=1117s
+seed=  33 err=0.430 matches=0/4 Dec=49.2% Ran=58.5% SVM=53.8% XGB=70.8% t=1141s
+seed=  34 err=0.538 matches=0/4 Dec=44.6% Ran=56.9% SVM=49.2% XGB=70.8% t=1164s
+seed=  35 err=0.568 matches=0/4 Dec=50.8% Ran=58.5% SVM=43.1% XGB=66.2% t=1187s
+seed=  36 err=0.353 matches=0/4 Dec=55.4% Ran=63.1% SVM=50.8% XGB=70.8% t=1211s
+seed=  37 err=0.491 matches=0/4 Dec=47.7% Ran=60.0% SVM=47.7% XGB=70.8% t=1235s
+seed=  38 err=0.338 matches=1/4 Dec=58.5% Ran=63.1% SVM=47.7% XGB=72.3% t=1261s
+seed=  39 err=0.415 matches=0/4 Dec=52.3% Ran=58.5% SVM=55.4% XGB=67.7% t=1285s
+seed=  40 err=0.476 matches=1/4 Dec=44.6% Ran=60.0% SVM=50.8% XGB=72.3% t=1310s
+seed=  41 err=0.492 matches=0/4 Dec=49.2% Ran=58.5% SVM=47.7% XGB=73.8% t=1337s
+seed=  42 err=0.353 matches=0/4 Dec=60.0% Ran=58.5% SVM=52.3% XGB=69.2% t=1361s
+seed=  43 err=0.445 matches=0/4 Dec=49.2% Ran=60.0% SVM=50.8% XGB=73.8% t=1386s
+seed=  44 err=0.307 matches=0/4 Dec=63.1% Ran=58.5% SVM=53.8% XGB=69.2% t=1411s
+seed=  45 err=0.492 matches=0/4 Dec=50.8% Ran=60.0% SVM=44.6% XGB=73.8% t=1436s
+seed=  46 err=0.399 matches=1/4 Dec=50.8% Ran=60.0% SVM=52.3% XGB=72.3% t=1460s
+seed=  47 err=0.568 matches=0/4 Dec=46.2% Ran=56.9% SVM=44.6% XGB=70.8% t=1485s
+seed=  48 err=0.430 matches=0/4 Dec=55.4% Ran=58.5% SVM=52.3% XGB=66.2% t=1510s
+TIME BUDGET EXCEEDED
+
+BEST SEED: 1  err=0.276

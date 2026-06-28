@@ -1,0 +1,16 @@
+Original,Method,New_Column,Encoded,Logic
+Low,Ordinal,Risk_Ordinal,0,Low=0 < Medium=1 < High=2
+Medium,Ordinal,Risk_Ordinal,1,Low=0 < Medium=1 < High=2
+High,Ordinal,Risk_Ordinal,2,Low=0 < Medium=1 < High=2
+High,LabelEncoder,Risk_LE,0,Alphabetical order
+Low,LabelEncoder,Risk_LE,1,Alphabetical order
+Medium,LabelEncoder,Risk_LE,2,Alphabetical order
+High,One-Hot,Risk_High,1,1 if Risk_Level==High else 0
+High,One-Hot,Risk_Medium,0,1 if Risk_Level==Medium else 0
+High,One-Hot,Risk_Low,0,1 if Risk_Level==Low else 0
+Medium,One-Hot,Risk_High,0,1 if Risk_Level==High else 0
+Medium,One-Hot,Risk_Medium,1,1 if Risk_Level==Medium else 0
+Medium,One-Hot,Risk_Low,0,1 if Risk_Level==Low else 0
+Low,One-Hot,Risk_High,0,1 if Risk_Level==High else 0
+Low,One-Hot,Risk_Medium,0,1 if Risk_Level==Medium else 0
+Low,One-Hot,Risk_Low,1,1 if Risk_Level==Low else 0
